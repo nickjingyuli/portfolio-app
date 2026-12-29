@@ -1,3 +1,5 @@
+import { groups, rows, email, linkedIn } from "../portfolio.js";
+
 export function HeroCard() {
   return (
     <div
@@ -35,12 +37,6 @@ export function HeroCard() {
 }
 
 export function SkillsCard() {
-  const groups = [
-    { label: "Frontend", items: ["React", "Next.js", "Angular", "Tailwind", "React Three Fiber", "Three.js"] },
-    { label: "Backend", items: ["Node", "TypeScript", "PostgreSQL", "GraphQL"] },
-    { label: "Infra", items: ["AWS", "Google Cloud", "Docker", "Kubernetes", "CI/CD"] },
-    { label: "Curious", items: ["Blender", "WebGPU"] },
-  ];
   return (
     <div className="panel-glass glow-ring p-5 sm:p-8 md:p-14" style={{ width: "min(92vw, 1050px)" }}>
       <div className="flex items-center justify-between mb-5 sm:mb-8">
@@ -86,26 +82,6 @@ export function SkillsCard() {
 }
 
 export function TimelineCard() {
-  const rows = [
-    {
-      year: "2023 — now",
-      role: "Full-Stack Engineer",
-      where: "GasBuddy · Chicago, IL",
-      note: "Shipping features to millions of drivers chasing cheaper fuel.",
-    },
-    {
-      year: "2020 — 2022",
-      role: "Full-Stack Engineer",
-      where: "PDI Technologies · Chicago, IL",
-      note: "Built retail & c-store software for the people who keep the pumps running.",
-    },
-    {
-      year: "2014 — 2019",
-      role: "B.S. and M.Eng. in Electrical & Computer Engineering",
-      where: "University of Illinois at Urbana-Champaign",
-      note: "Fell in love with software somewhere between circuits and compilers.",
-    },
-  ];
   return (
     <div className="panel-glass glow-ring p-5 sm:p-8 md:p-14" style={{ width: "min(94vw, 1100px)" }}>
       <div className="flex items-center justify-between mb-5 sm:mb-6">
@@ -180,23 +156,23 @@ export function ContactCard() {
       </p>
       <div className="flex flex-col md:flex-row items-stretch md:items-center justify-center gap-4 md:gap-5">
         <a
-          href="mailto:nickjingyuli@gmail.com"
+          href={`mailto:${email}`}
           className="group relative px-7 py-5 rounded-2xl border border-white/15 bg-black/40 backdrop-blur-md hover:border-[var(--accent-1)] transition-colors text-left"
         >
           <div className="font-mono text-[10px] tracking-[0.3em] uppercase text-white/50 mb-2">Email</div>
           <div className="font-display text-lg md:text-xl text-white group-hover:accent-text transition-colors">
-            nickjingyuli@gmail.com
+            {email}
           </div>
         </a>
         <a
-          href="https://www.linkedin.com/in/nick-jingyuli/"
+          href={linkedIn}
           target="_blank"
           rel="noreferrer"
           className="group relative px-7 py-5 rounded-2xl border border-white/15 bg-black/40 backdrop-blur-md hover:border-[var(--accent-1)] transition-colors text-left"
         >
           <div className="font-mono text-[10px] tracking-[0.3em] uppercase text-white/50 mb-2">LinkedIn</div>
           <div className="font-display text-lg md:text-xl text-white group-hover:accent-text transition-colors">
-            /in/nick-jingyuli
+            {new URL(linkedIn).pathname.slice(0, -1)}
           </div>
         </a>
       </div>

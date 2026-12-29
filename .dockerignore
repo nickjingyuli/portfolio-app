@@ -10,3 +10,9 @@ npm-debug.log*
 .env
 .env.*
 README.md
+
+# The production image only needs the flight app and shared portfolio data.
+public/
+flight/node_modules/
+flight/dist/
+flight/models/*.py

@@ -1,6 +1,6 @@
 # Jingyu Li — Portfolio (React)
 
-Vite + React port of the Claude Design prototype.
+The production site uses the [Chicago 2089 flight app](flight/README.md). Run `cd flight && npm ci && npm run dev` for the 3D version. The commands below for the repository root run the original scroll portfolio.
 
 ## Local development
 
@@ -11,7 +11,7 @@ npm run dev
 
 Open http://localhost:5173.
 
-## Production build
+## Local scroll build
 
 ```bash
 npm run build
@@ -20,7 +20,7 @@ npm run preview
 
 ## Docker
 
-Build and run the production image (Nginx serving the static bundle on port 80):
+Build and run the production flight image (Nginx serving the static bundle on port 80):
 
 ```bash
 docker build -t portfolio-app .
